@@ -1,0 +1,41 @@
+# Environnement
+.env
+.env.local
+*.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# ChromaDB (données vectorielles générées localement)
+chroma_data/
+backend/app/chroma_data/
+
+# Logs (générés à l'exécution)
+logs/
+*.log
+*.jsonl
+backend/app/logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Node (package-lock.json du backend n'est pas utile)
+node_modules/
+package-lock.json

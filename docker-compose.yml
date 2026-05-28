@@ -1,0 +1,77 @@
+version: "3.9"
+
+networks:
+  muscuauto_net:
+    driver: bridge
+
+services:
+
+  # ── ChromaDB — Base vectorielle ──────────────────────────────────────────
+  chromadb:
+    image: chromadb/chroma:0.5.3
+    container_name: muscuauto_chromadb
+    networks:
+      - muscuauto_net
+    ports:
+      - "8001:8000"
+    volumes:
+      - chromadb_data:/chroma/chroma
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/heartbeat')"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 15s
+
+  # ── Backend — FastAPI + CrewAI ────────────────────────────────────────────
+  backend:
+    build: ./backend
+    container_name: muscuauto_backend
+    networks:
+      - muscuauto_net
+    ports:
+      - "8000:8000"
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - OLLAMA_MODEL=${OLLAMA_MODEL:-llama3.2}
+      - EMBED_MODEL=${EMBED_MODEL:-nomic-embed-text}
+      - CHROMA_MODE=http
+      - CHROMA_HOST=chromadb
+      - CHROMA_PORT=8000
+      - DATA_DIR=/app/data
+      - LOG_DIR=/app/logs
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-NA}
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      chromadb:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 90s   # Temps pour l'indexation RAG au démarrage (89 chunks Ollama)
+
+  # ── Frontend — Streamlit ──────────────────────────────────────────────────
+  frontend:
+    build: ./frontend
+    container_name: muscuauto_frontend
+    networks:
+      - muscuauto_net
+    ports:
+      - "8501:8501"
+    environment:
+      - BACKEND_URL=http://backend:8000
+    depends_on:
+      - backend       # démarre après le backend, sans attendre service_healthy
+    restart: unless-stopped
+
+volumes:
+  chromadb_data:
+    driver: local
