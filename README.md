@@ -1,4 +1,4 @@
-# 🏋️ MuscuAuto — Agent IA de Planification Gym
+# MuscuAuto — Agent IA de Planification Gym
 
 > Agent IA multi-agents qui génère un **planning d'entraînement hebdomadaire personnalisé** et un **résumé de semaine exportable en PDF**.  
 > 100% local — aucune donnée n'est envoyée sur internet.
@@ -9,10 +9,10 @@
 
 Tu remplis ton profil (âge, poids, objectif, niveau, équipement disponible) et l'appli génère automatiquement :
 
-- 🏋️ **Planning gym 7 jours** — exercices détaillés par groupe musculaire, séries, répétitions, temps de repos, conseil technique du jour
-- 📅 **Résumé de semaine** — bilan global, points clés, objectifs mesurables, conseils de progression
-- 📄 **Export PDF** — document complet prêt à imprimer
-- 💬 **Chat IA** — pose des questions sur les exercices, la musculation, la récupération
+- **Planning gym 7 jours** — exercices détaillés par groupe musculaire, séries, répétitions, temps de repos, conseil technique du jour
+- **Résumé de semaine** — bilan global, points clés, objectifs mesurables, conseils de progression
+- **Export PDF** — document complet prêt à imprimer
+- **Chat IA** — pose des questions sur les exercices, la musculation, la récupération
 
 ---
 
@@ -37,11 +37,11 @@ ollama pull nomic-embed-text
 
 Télécharge Docker Desktop depuis **https://www.docker.com/products/docker-desktop**
 
-> Si tu ne veux pas utiliser Docker, voir la section [Lancement local sans Docker](#-lancement-local-sans-docker).
+> Si tu ne veux pas utiliser Docker, voir la section [Lancement local sans Docker](#lancement-local-sans-docker).
 
 ---
 
-## 🚀 Démarrage rapide avec Docker
+## Démarrage rapide avec Docker
 
 > **C'est la méthode recommandée.** Une seule commande suffit.
 
@@ -64,7 +64,7 @@ La première fois, ça peut prendre **2-5 minutes** (téléchargement des images
 
 Une fois les conteneurs démarrés, ouvre ton navigateur sur :
 
-👉 **http://localhost:8501**
+**http://localhost:8501**
 
 > **Comment savoir quand c'est prêt ?**  
 > Lance `docker compose logs backend` et attends de voir la ligne :  
@@ -72,7 +72,7 @@ Une fois les conteneurs démarrés, ouvre ton navigateur sur :
 
 ---
 
-## 📱 Comment utiliser l'application
+## Comment utiliser l'application
 
 ### 1. Remplir ton profil *(barre latérale gauche)*
 
@@ -89,26 +89,26 @@ Une fois les conteneurs démarrés, ouvre ton navigateur sur :
 
 ### 2. Générer le planning
 
-- Clique sur l'onglet **🚀 Générer**
+- Clique sur l'onglet **Générer**
 - Clique sur le bouton **"Générer mon planning"**
 - Attends **2 à 8 minutes** — les agents IA travaillent en séquence
 
-> ⏳ C'est normal que ça prenne du temps : l'IA tourne entièrement sur ta machine.
+> C'est normal que ça prenne du temps : l'IA tourne entièrement sur ta machine.
 
 ### 3. Consulter les résultats
 
-- **🏋️ Planning Gym** — cartes détaillées par jour (lundi → dimanche)
-- **📅 Résumé Semaine** — bilan, objectifs, conseils de progression
-- **📄 Générer le PDF** — exporte tout en un seul document
+- **Planning Gym** — cartes détaillées par jour (lundi → dimanche)
+- **Résumé Semaine** — bilan, objectifs, conseils de progression
+- **Générer le PDF** — exporte tout en un seul document
 
 ### 4. Poser des questions
 
-- **💬 Chat IA** — pose des questions sur les exercices, les groupes musculaires, la récupération physique
+- **Chat IA** — pose des questions sur les exercices, les groupes musculaires, la récupération physique
 - Le chat répond **uniquement** à partir de la base de connaissances fitness intégrée
 
 ---
 
-## 🖥️ Lancement local sans Docker
+## Lancement local sans Docker
 
 Si tu préfères lancer le projet directement sur ta machine (sans Docker) :
 
@@ -144,14 +144,14 @@ python -m streamlit run app.py
 
 | Service | URL | Description |
 |---|---|---|
-| 🖥️ Interface utilisateur | http://localhost:8501 | Application Streamlit |
-| ⚙️ API Backend | http://localhost:8000 | FastAPI |
-| 📖 Documentation API | http://localhost:8000/docs | Swagger UI interactif |
-| 🗄️ ChromaDB | http://localhost:8001 | Base vectorielle (debug) |
+| Interface utilisateur | http://localhost:8501 | Application Streamlit |
+| API Backend | http://localhost:8000 | FastAPI |
+| Documentation API | http://localhost:8000/docs | Swagger UI interactif |
+| ChromaDB | http://localhost:8001 | Base vectorielle (debug) |
 
 ---
 
-## ⚙️ Configuration
+## Configuration
 
 ### Fichier `.env` (racine du projet)
 
@@ -183,14 +183,14 @@ OLLAMA_MODEL=mistral
 
 | Modèle | RAM requise | Vitesse | Qualité |
 |---|---|---|---|
-| `llama3.2:1b` | ~1.5 GB | ⚡⚡⚡ | ★★☆ |
-| `llama3.2` *(défaut)* | ~2 GB | ⚡⚡ | ★★★ |
-| `mistral` | ~5 GB | ⚡ | ★★★★ |
-| `gemma3` | ~3 GB | ⚡⚡ | ★★★ |
+| `llama3.2:1b` | ~1.5 GB | Rapide | Moyen |
+| `llama3.2` *(défaut)* | ~2 GB | Moyen | Bon |
+| `mistral` | ~5 GB | Lent | Très bon |
+| `gemma3` | ~3 GB | Moyen | Bon |
 
 ---
 
-## 🔧 Dépannage
+## Dépannage
 
 ### Ollama non accessible
 
@@ -256,11 +256,11 @@ Si tu modifies le fichier `data/fitness/exercises.md` :
 curl -X POST http://localhost:8000/index
 ```
 
-Ou depuis l'onglet **📊 Audit** dans l'interface.
+Ou depuis l'onglet **Audit** dans l'interface.
 
 ---
 
-## 🗂️ Structure du projet
+## Structure du projet
 
 ```
 MuscuAuto/
@@ -312,7 +312,7 @@ MuscuAuto/
 
 ---
 
-## 📋 Commandes utiles
+## Commandes utiles
 
 ### Docker
 
@@ -339,7 +339,7 @@ make test     # Teste la santé des services
 
 ---
 
-## 🏗️ Architecture technique
+## Architecture technique
 
 ```
 [Streamlit :8501]  ──POST /plan──►  [FastAPI :8000]
@@ -368,7 +368,7 @@ make test     # Teste la santé des services
 
 ---
 
-## 🔌 API Reference
+## API Reference
 
 ### `GET /health`
 
@@ -446,6 +446,6 @@ Retourne les dernières entrées de l'audit trail.
 
 ---
 
-## 📄 Licence
+## Licence
 
 Projet réalisé dans le cadre du **Module 11 — AI Agent Lab**, Ynov Campus B3.
